@@ -1,0 +1,30 @@
+{
+  "ch.json": {
+    "bytes": 440788,
+    "sha256": "948ff7b81bf4bd3b7527316585637cc609f74331f00a73b4cf04d21aba76bc7a"
+  },
+  "gnis.zip": {
+    "bytes": 1115553,
+    "sha256": "5d76ec1da049efa8aea9b4cfa3561c75b7db674602257b539c7bc4b84fd3c0ff"
+  },
+  "jp-cities.csv": {
+    "bytes": 5776963,
+    "sha256": "48dab2531096e9ecd0970cd7955948004958fd3dfbcd0b23141f08a30d669ce5"
+  },
+  "jp-names.csv": {
+    "bytes": 13422815,
+    "sha256": "ba5ab34c6217e4240dbd0dd5f90f60f9a793616e0afb16fd2ccff5b9e9ee9cf9"
+  },
+  "jp-premodern.csv": {
+    "bytes": 60582264,
+    "sha256": "90a106c7940b50f628fb2d2eb691ec57a0a4cfdf3f46cb253f3a0fd1ba59dfc2"
+  },
+  "gci-20231018.csv": {
+    "bytes": 376086,
+    "sha256": "e9f06a2829fceefea8bbe8dda9865febe6c63507e1356af106e6878ec796635e"
+  },
+  "jk-20231018.csv": {
+    "bytes": 145331,
+    "sha256": "9f91ba788c762d2bd4b87471a582ed28f40da4fe886184000bc4675cc232a0e6"
+  }
+}

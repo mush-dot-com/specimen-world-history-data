@@ -1,0 +1,36 @@
+region	source	footprint	kind	url	reuse	notes
+global	GeoNames	world	modern+aliases	https://download.geonames.org/export/dump/readme.txt	CC BY 4.0	allCountries, cities500, alternateNamesV2。史的フラグは名称の裏付けであり行政変更ではない
+global	NGA GNS	world except US and dependent areas	modern+variants	https://geonames.nga.mil/geonames/GNSData/	利用制限なしとGNS公式案内。帰属推奨	現地文字・異名。米国はGNISへ。歴史フラグのみでは法的改名を証明しない
+global	World Historical Gazetteer	world, uneven	historical attestations	https://whgazetteer.org/licenses/	集約CC BY 4.0と各元資料を要区別	年代・典拠あり。元条件が不明ならリンク参照
+global	Getty TGN	world, uneven	historical+modern names	https://data.getty.edu/vocabularies/docs/	現行の公開語彙はCC0、アーカイブは要確認	API、現行の一括提供状況は別確認
+global	UN M49	countries/areas	country code/name history	https://unstats.un.org/unsd/methodology/m49/	参照	統計区分と国・地域。地名同定・主権判定に使わない
+global	UNGEGN authorities	global source discovery	registries	https://unstats.un.org/unsd/ungegn/nna/	各機関で確認	国別の権威ある出典入口
+global	Pleiades	antiquity; regional concentration	historical attestations	https://pleiades.stoa.org/help/using-pleiades-data	CC BY 3.0	古代地名。近現代標本向けの既定検索に混ぜない
+Asia	e-Stat & Geoshape	JP	municipality changes	https://www.e-stat.go.jp/municipalities/cities/mergersearch	個別条件	https://geoshape.ex.nii.ac.jp/gch/ の行政地名変遷はCC BY 4.0。別配布の地理形状は別確認
+Asia	NSO administrative crosswalk	VN	administrative changes	https://danhmuchanhchinh.nso.gov.vn/TongHop.aspx	再配布未確認	合併前後の階層と法的な日付・運用日を区別
+Asia	BIG SINAR	ID	official modern and variants	https://sinar.big.go.id/gazeter/data	再配布未確認	自然地形・島・別名。行政変更は別資料を確認
+Asia	PSA PSGC	PH	register + change reports	https://psa.gov.ph/classification/psgc	個別確認	四半期スナップショット・変更概要、市町村・barangay
+Asia	Census of India	IN	historic snapshot	https://censusindia.mha.gov.in/nada/index.php/catalog/42648	個別確認	2011年コード。LGD https://data.gov.in/catalog/local-government-directory-lgd と文字列一括結合しない
+Asia	Academia Sinica THCTS	TW	historic maps and attestations	https://thcts.sinica.edu.tw/view	参照	時代別。公開ビューとデータ再配布は別
+Asia	China Historical GIS	CN	historic attestations	https://gis.harvard.edu/china-historical-gis	v4商用・再配布不可。新しい版は要確認	近現代の全地名ではない
+Asia	Turkish State Archives	TR + Ottoman area	historical reference	https://www.devletarsivleri.gov.tr/varliklar/dosyalar/eskisiteden/yayinlar/genel-mudurluk-yayinlar/osmanli_yer_adlari.pdf	参照	史料、現行政地名への同定は別
+Asia	Ottoman Gazetteer community TSV	Ottoman area	historic attestations	https://github.com/whanley/Ottoman-Gazetteer	CC BY-NC 4.0	商用アプリ同梱候補から外す
+Oceania	Composite Gazetteer of Australia	AU	official current names	https://services.ga.gov.au/gis/rest/services/Composite_Gazetteer_of_Australia/MapServer/0/iteminfo	CC BY、個々の配布条件を確認	時系列は州・準州の命名資料を追加
+Oceania	LINZ NZ Gazetteer + decisions	NZ	official/unofficial/history	https://www.linz.govt.nz/our-work/new-zealand-geographic-board/recent-place-name-decisions	選んだ配布版の条件を確認	Māoriの長音記号、二重名の区切りと順序を維持
+Europe	INSEE COG	FR	municipal changes 1943+	https://www.insee.fr/fr/information/2560452	原則Etalab Licence Ouverte 2.0、例外あり	日付付き移動表。旧海外コードで各国史の代用をしない
+Europe	Federal Statistical Office municipalities	CH	municipal changes 1848+	https://opendata.swiss/en/dataset/historisiertes-gemeindeverzeichnis-der-schweiz	個別OGD条件	IDと変更表。形状データは別
+Europe	BKG VG-Hist	DE	historical administrative units	https://gdz.bkg.bund.de/index.php/default/digitale-geodaten/verwaltungsgebiete/verwaltungsgebiete-historisch-vg-hist.html	CC BY 4.0 + 出典表示	時点・地理識別子を確認
+Europe	INE alterations	ES	municipal modifications 1842+	https://www.ine.es/intercensal/	個別条件	調査年の間に成立・消滅した単位などに穴がある
+Europe	NLS GB1900	GB	1888–1914 map-derived names	https://data.nls.uk/data/map-spatial-data/gb1900/	NLS配布版CC0。Portsmouth加工版は別条件	地図上の表記であり改名表ではない
+Europe	Ordnance Survey Open Names	GB	current names	https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-names	製品版の利用条件を確認	史料と地名文字列だけで結合しない
+Europe	Logainm	IE	official multilingual names	https://www.logainm.ie/en/about/open-data	対象地名CC BY 4.0、注記・引用などは別	アイルランド語の原表記を保持
+Europe	Kartverket SSR	NO	official names	https://www.kartverket.no/en/on-land/stadnamn/finn-stadnamn-i-kart-og-sentralt-stadnamnregister	製品版を確認	取れる異形は履歴とは別扱い
+Europe	Lantmäteriet history maps	SE	map evidence	https://geotorget.lantmateriet.se/geodataprodukter/ekonomiska-kartan?page=Informationsinneh%C3%A5ll.html&version=2025.04&view=dokumentation	参照	古地図1935–1978。改名表・現地境界ではない
+Americas	USGS GNIS	US	names, variants, historical features	https://www.usgs.gov/us-board-on-geographic-names/download-gnis-data	採用ファイルの条件確認	現存しない地物と旧名を混同しない
+Americas	US Census county changes	US	dated geographic changes	https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes.2010.html	採用ファイルの条件確認	郡・統計地域の統廃合。施行とデータ反映は別
+Americas	Canadian Geographical Names Database	CA	official/former names	https://open.canada.ca/data/en/dataset/e27c6eba-3c5d-4051-9db2-082dc6411c2c	OGL Canada	歴史的差別語を印刷の推奨表記へ出さない
+Americas	INEGI AHL	MX	locality change lookup 1900+	https://www.inegi.org.mx/app/geo2/ahl/	一括取得・再配布未確認	現行データと旧名称を分離
+Americas	IBGE territorial evolution	BR	snapshots since 1872	https://www.ibge.gov.br/geociencias/todos-os-produtos-geociencias/15771-evolucao-da-divisao-territorial-do-brasil.html	採用ファイルの条件確認	正確な発効日は別資料
+Americas	HGIS de las Indias	Spanish America	historical settlements 1701–1808	https://whgazetteer.org/datasets/14/places	元レコード条件を確認	年代・領域限定
+Africa	South Africa gazette	ZA	official rename events	https://www.gov.za/sites/default/files/gcis_document/202102/44181gon114.pdf	リンク参照	公示の確認。州・自治体・市を区別
+Africa	Africa general map 1880 WHG	mainland subset	map-derived attestations	https://whgazetteer.org/datasets/1451/places	CC BY 4.0	約1,322地点、島を含まない

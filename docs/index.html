@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Historical place names · BioLabeler</title>
+<style>
+body{margin:auto;padding:5vw;max-width:1020px;background:#f6f8f3;color:#143734;font:16px/1.55 system-ui}
+a{color:#00685b}nav{display:flex;gap:20px;flex-wrap:wrap}nav b{margin-right:auto}h1{font:clamp(32px,6vw,58px) Georgia;margin:44px 0 8px}input{font:inherit;border:1px solid #79978c;border-radius:9px;padding:14px;width:100%;box-sizing:border-box}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}article{background:white;border:1px solid #dce5dd;padding:20px;border-radius:12px;overflow-wrap:anywhere}strong{display:block;font-size:20px}small{color:#42645c}p{max-width:70ch}footer{padding:30px 0}
+</style>
+<nav><b>BioLabeler / Field tools</b><a href="https://github.com/mush-dot-com/specimen-world-history-data">GitHub</a><a href="../specimen-locality-kit/">Try the related toolkit →</a></nav>
+<h1>Historical place names</h1><p>Search 22 reviewed examples. References may describe several successor areas. Check dates and evidence before interpreting a historical label.</p><label for="search">Filter by name or date · 旧地名・年で検索</label>
+<input type="search" id="search" placeholder="2005, Sudan …" autocomplete="off">
+<p id="count" aria-live="polite">Loading…</p><section id="cards"></section>
+<footer><a href="preview.tsv" download>Download preview TSV</a> · <a href="https://github.com/mush-dot-com/specimen-world-history-data/blob/main/DATA-SOURCES-AND-LICENSES.md">Data sources</a> · BioLabeler · Follow the individual source links</footer>
+<script type="module">
+const q=document.querySelector('input'), cards=document.querySelector('section'), count=document.querySelector('#count')
+try {
+ const res=await fetch('./preview.tsv')
+ if(!res.ok)throw Error()
+ const rows=(await res.text()).trimEnd().split(/\r?\n/).slice(1).map(s=>s.split('\t'))
+ function render(){
+ cards.replaceChildren()
+ for(const row of rows){
+ if(!row.slice(0,6).join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))continue
+ const [locale,code,name,abbr,scope,policy,url,note]=row
+ const card=document.createElement('article')
+ for(const [tag,value] of [['small',locale+' · '+scope],['strong',name],['div',abbr||'—'],['p',policy.replaceAll('_',' ')+(note?' · '+note:'')],['a','Source ↗']]){
+ const el=document.createElement(tag);el.textContent=value
+ if(tag==='a'&&url.startsWith('https://')){el.href=url;el.rel='noreferrer'}
+ card.append(el)}
+ cards.append(card)}
+ count.textContent=cards.childElementCount+' / '+rows.length+' records'}
+ q.oninput=render;render()
+} catch { count.textContent='Could not load the rule table. Please reload.' }
+</script></html>

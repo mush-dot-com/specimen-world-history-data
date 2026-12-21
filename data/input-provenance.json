@@ -1,0 +1,18 @@
+{
+  "geonames.zip": {
+    "sha256": "0de1a6c91442ee04b9fc2625523a2cab1cea02a41ba639871e850215f69d0c12",
+    "bytes": 422618878
+  },
+  "aliases.zip": {
+    "sha256": "ecdf969b845644ee0906cfaa1a54bb82b5d482852bbb23d16db8324dcb5a6992",
+    "bytes": 205229052
+  },
+  "countryInfo.txt": {
+    "sha256": "79f8f59ea01cbb40438bf1856dd6c2ff201f03f8fc72d0530b2646aaf603ef04",
+    "bytes": 32112
+  },
+  "gnis-all.zip": {
+    "sha256": "61b459a6feeac571028d3a5e3f0c3b6b4157163bd31f23bddd465f65dcea6338",
+    "bytes": 23969009
+  }
+}

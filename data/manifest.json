@@ -1,0 +1,303 @@
+{
+  "schemaVersion": "0.2.0",
+  "dataVersion": "world-history-v3",
+  "knownUnlinkedGnisIds": [
+    {
+      "namespacedId": "gnis:1893566",
+      "featureId": "1893566",
+      "variantName": "Beaver Mountains",
+      "reason": "No matching row with feature_name_official == 'Official' found in the bundled gnis-all.zip snapshot; preserved as unlinked attestation without fabricating a current name."
+    }
+  ],
+  "datasets": [
+    {
+      "datasetId": "geonames-history-candidates",
+      "version": "world-history-v3",
+      "evidenceCategory": "candidate",
+      "dateSemantics": "upstream_verbatim_period_or_unknown",
+      "sourceUrl": "https://www.geonames.org/export/",
+      "retrievedAt": null,
+      "retrievedAtNote": "Not recorded in upstream input-provenance.json",
+      "inputs": [
+        {
+          "file": "aliases.zip",
+          "bytes": 205229052,
+          "sha256": "ecdf969b845644ee0906cfaa1a54bb82b5d482852bbb23d16db8324dcb5a6992"
+        }
+      ],
+      "processingSteps": [
+        "Filtered historic_flag=1, fr_1793, and dated aliases",
+        "Excluded post/iata/icao/faac/link/wkdt/abbr",
+        "Removed coordinates"
+      ],
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "requiredAttribution": "GeoNames (https://www.geonames.org/export/), CC BY 4.0 — filtered and coordinates removed.",
+      "redistributionStatus": "confirmed_cc_by_4_0",
+      "outputs": [
+        {
+          "path": "geonames-history-candidates.tsv.gz",
+          "rowCount": 50251,
+          "bytes": 746161,
+          "sha256": "7d76a21be9da708153380c89adc15f7751dd79aca7bf2b9f8f1f4e8a662c763c"
+        }
+      ]
+    },
+    {
+      "datasetId": "geonames-history-targets",
+      "version": "world-history-v3",
+      "evidenceCategory": "modern_reference",
+      "dateSemantics": "current_index_snapshot",
+      "sourceUrl": "https://www.geonames.org/export/",
+      "retrievedAt": null,
+      "retrievedAtNote": "Not recorded in upstream input-provenance.json",
+      "inputs": [
+        {
+          "file": "geonames.zip",
+          "bytes": 422618878,
+          "sha256": "0de1a6c91442ee04b9fc2625523a2cab1cea02a41ba639871e850215f69d0c12"
+        }
+      ],
+      "processingSteps": [
+        "Joined by geonames_id from geonames-history-candidates",
+        "Removed coordinates"
+      ],
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "requiredAttribution": "GeoNames (https://www.geonames.org/export/), CC BY 4.0 — coordinates removed.",
+      "redistributionStatus": "confirmed_cc_by_4_0",
+      "outputs": [
+        {
+          "path": "geonames-history-targets.tsv.gz",
+          "rowCount": 29120,
+          "bytes": 374139,
+          "sha256": "e214fe12c2d6a3bfc95132db1d1e84ae7601f9ac02185895a0f48527146ccd84"
+        },
+        {
+          "path": "geonames-coverage.tsv",
+          "rowCount": 230,
+          "bytes": 1366,
+          "sha256": "e891acd6e62961f4d97fd71ac22712f8740b405354099c7fbe260f340a4cb0bb"
+        }
+      ]
+    },
+    {
+      "datasetId": "usgs-gnis-variants",
+      "version": "world-history-v3",
+      "evidenceCategory": "attested_variant",
+      "dateSemantics": "publication_or_db_record_date_not_rename_date",
+      "sourceUrl": "https://www.usgs.gov/us-board-on-geographic-names/download-gnis-data",
+      "retrievedAt": null,
+      "retrievedAtNote": "Not recorded in upstream input-provenance.json",
+      "inputs": [
+        {
+          "file": "gnis-all.zip",
+          "bytes": 23969009,
+          "sha256": "61b459a6feeac571028d3a5e3f0c3b6b4157163bd31f23bddd465f65dcea6338"
+        }
+      ],
+      "processingSteps": [
+        "Extracted feature_name_official='Variant' rows with citation metadata",
+        "Built lookup table of matching Official names by gnis_feature_id"
+      ],
+      "licenseUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "requiredAttribution": "U.S. Geological Survey — Geographic Names Information System (GNIS).",
+      "redistributionStatus": "confirmed_usgs_public_domain_with_attribution",
+      "outputs": [
+        {
+          "path": "gnis-variant-attestations.tsv.gz",
+          "rowCount": 268031,
+          "bytes": 3124898,
+          "sha256": "30d70c65f21cd96c9a1c93f6543ee0586b51d779738808061d2550b9a3e34f8e"
+        },
+        {
+          "path": "gnis-variant-lookup-official.tsv.gz",
+          "rowCount": 165122,
+          "bytes": 1309129,
+          "sha256": "25d211a6b117c046f76074541ed63b507e5f1c776a205595f0bd16cbba7e98e6"
+        }
+      ]
+    },
+    {
+      "datasetId": "fr-insee-cog-2026",
+      "version": "2026",
+      "evidenceCategory": "official_change",
+      "dateSemantics": "effective_date_or_cog_usage_period",
+      "sourceUrl": "https://www.insee.fr/fr/information/8740222",
+      "retrievedAt": null,
+      "retrievedAtNote": "Not recorded in upstream evidence/v1/README.md",
+      "inputs": [],
+      "processingSteps": [
+        "Converted encoding and delimiter to UTF-8 TSV"
+      ],
+      "licenseUrl": "https://www.insee.fr/fr/information/2008466",
+      "requiredAttribution": "INSEE, Code Officiel Géographique (COG) 2026 — Licence Ouverte 2.0.",
+      "redistributionStatus": "confirmed_licence_ouverte_2_0_check_file_exceptions",
+      "outputs": [
+        {
+          "path": "evidence/v1/v_mvt_commune_2026.tsv",
+          "rowCount": 13734,
+          "bytes": 1678240,
+          "sha256": "fb232689409cb4c1b08eb362a66e6d72b34a9c892b93802b01fda297160bc7b9"
+        },
+        {
+          "path": "evidence/v1/v_pays_et_territoire_depuis_1943.tsv",
+          "rowCount": 468,
+          "bytes": 36537,
+          "sha256": "14caef299d2f30d59fac91f30ddabb5a8f2b8fe35529e26d2a174bad1fa7ae23"
+        }
+      ]
+    },
+    {
+      "datasetId": "ch-bfs-mutations-1960-2025",
+      "version": "1960-01-01..2025-12-31",
+      "evidenceCategory": "official_change",
+      "dateSemantics": "effective_date",
+      "sourceUrl": "https://opendata.swiss/en/dataset/historisiertes-gemeindeverzeichnis-der-schweiz",
+      "retrievedAt": null,
+      "retrievedAtNote": "API period recorded as 01-01-1960..31-12-2025; exact fetch timestamp not recorded",
+      "inputs": [],
+      "processingSteps": [
+        "Converted to UTF-8 TSV preserving all many-to-many mutation edges",
+        "Added mutation_date_iso column"
+      ],
+      "licenseUrl": "https://opendata.swiss/terms-of-use#terms_open",
+      "requiredAttribution": "Swiss Federal Statistical Office (BFS) via opendata.swiss.",
+      "redistributionStatus": "confirmed_opendata_swiss_open_terms",
+      "outputs": [
+        {
+          "path": "evidence/v2/ch-bfs-mutation-edges.tsv",
+          "rowCount": 3728,
+          "bytes": 481814,
+          "sha256": "b8271ad2d9fc95dc8049117a7f805f6722972a4937197bcea6ae33b99eb660e2"
+        }
+      ]
+    },
+    {
+      "datasetId": "jp-geonlp-historic-city-names",
+      "version": "evidence-v2",
+      "evidenceCategory": "candidate",
+      "dateSemantics": "valid_period",
+      "sourceUrl": "https://geonlp.ex.nii.ac.jp/dictionary/geoshape-city/",
+      "retrievedAt": null,
+      "retrievedAtNote": "Not recorded in upstream evidence/v2/README.md",
+      "inputs": [],
+      "processingSteps": [
+        "Converted to UTF-8 TSV",
+        "Removed coordinates and free-form notes"
+      ],
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "requiredAttribution": "GeoNLP / CODH / NII (Geoshape historic city dictionary), CC BY 4.0.",
+      "redistributionStatus": "confirmed_cc_by_4_0",
+      "outputs": [
+        {
+          "path": "evidence/v2/jp-geonlp-historic-city-names.tsv.gz",
+          "rowCount": 16756,
+          "bytes": 421254,
+          "sha256": "ca9a0f9e2272ef8ad9532b55272397ed61821b7796d7935a2d66a3dd750ced33"
+        }
+      ]
+    },
+    {
+      "datasetId": "jp-geonlp-premodern-and-heibonsha-and-gch",
+      "version": "evidence-v2",
+      "evidenceCategory": "candidate",
+      "dateSemantics": "unknown",
+      "sourceUrl": "https://geonlp.ex.nii.ac.jp/dictionary/nihu-placename/",
+      "retrievedAt": null,
+      "retrievedAtNote": "Supplementary files retained on disk; NOT loaded by default in modern search",
+      "inputs": [],
+      "processingSteps": [
+        "Converted to UTF-8 TSV",
+        "Removed coordinates"
+      ],
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "requiredAttribution": "GeoNLP / CODH / NII (NIHU historical placenames, Geoshape-NRCT, GCH Tochigi/Gunma), CC BY 4.0.",
+      "redistributionStatus": "confirmed_cc_by_4_0",
+      "outputs": [
+        {
+          "path": "evidence/v2/jp-geonlp-premodern-names.tsv.gz",
+          "rowCount": 298914,
+          "bytes": 5066518,
+          "sha256": "d3f11a31b80d9d59675989d441548c3eaff7b346307cbc57765ac46f45c35c49"
+        },
+        {
+          "path": "evidence/v2/jp-heibonsha-name-entries.tsv.gz",
+          "rowCount": 80502,
+          "bytes": 1903003,
+          "sha256": "d8557cfac2d38e22830530e23c04b68c85437fbcb09dd37f2ddf2e1e551de515"
+        },
+        {
+          "path": "evidence/v2/jp-tochigi-gunma-geoshape-index.tsv",
+          "rowCount": 3611,
+          "bytes": 376086,
+          "sha256": "3eb8a5ab862500f204878d34704c9c66d592e562f27a4ca0580efbd3e3853255"
+        },
+        {
+          "path": "evidence/v2/jp-tochigi-gunma-jk-links.tsv",
+          "rowCount": 2811,
+          "bytes": 145331,
+          "sha256": "4fe37afe84bd326f0612b388c82f0f3d07b941033ae0619317432cada07b0b82"
+        }
+      ]
+    },
+    {
+      "datasetId": "us-gnis-historical-features",
+      "version": "2026-11-02",
+      "evidenceCategory": "candidate",
+      "dateSemantics": "db_record_date_not_rename_date",
+      "sourceUrl": "https://www.usgs.gov/us-board-on-geographic-names/download-gnis-data",
+      "retrievedAt": null,
+      "retrievedAtNote": "Archive internal text date recorded as 2026-11-02 in evidence/v2/README.md",
+      "inputs": [],
+      "processingSteps": [
+        "Extracted historical features without coordinates or modern successor synthesis"
+      ],
+      "licenseUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "requiredAttribution": "U.S. Geological Survey — GNIS Historic Features.",
+      "redistributionStatus": "confirmed_usgs_public_domain_with_attribution",
+      "outputs": [
+        {
+          "path": "evidence/v2/us-gnis-historical-features.tsv.gz",
+          "rowCount": 26299,
+          "bytes": 438972,
+          "sha256": "411e597ed961d9b22540be8d98bd22b5241f99133d3d5b42a8c4d26312fa04b5"
+        }
+      ]
+    },
+    {
+      "datasetId": "reviewed-examples-and-metadata",
+      "version": "world-history-v3",
+      "evidenceCategory": "attested_variant",
+      "dateSemantics": "upstream_verbatim_period_or_unknown",
+      "sourceUrl": null,
+      "retrievedAt": null,
+      "retrievedAtNote": "Curated metadata and primary-source URL references; full source documents not redistributed",
+      "inputs": [],
+      "processingSteps": [
+        "Compiled reference rows and country coverage status"
+      ],
+      "licenseUrl": null,
+      "requiredAttribution": "Individual source URLs listed inside each row.",
+      "redistributionStatus": "metadata_references_only",
+      "outputs": [
+        {
+          "path": "evidence/v1/reviewed-examples.tsv",
+          "rowCount": 22,
+          "bytes": 4405,
+          "sha256": "692f5d8a489a3907eab993ef37b63741212632723b85441eab6b9d0c1e27db5f"
+        },
+        {
+          "path": "evidence/v1/source-registry.tsv",
+          "rowCount": 35,
+          "bytes": 7228,
+          "sha256": "bef46bcecce684b3f305e0d42ffd6570b8dd38fa98fedc8261456a9289ca97da"
+        },
+        {
+          "path": "country-research-status.tsv",
+          "rowCount": 252,
+          "bytes": 31508,
+          "sha256": "838b80668892e4b8573507a941bea699aeda2a027b81d2753f4caa3d6096cf2f"
+        }
+      ]
+    }
+  ]
+}

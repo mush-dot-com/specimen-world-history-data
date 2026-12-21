@@ -1,0 +1,13 @@
+{
+  "historic_flag": 42474,
+  "dated_alias_unverified_history": 4650,
+  "fr_1793_attestation": 3127,
+  "distinct_geonames_alias_target_ids": 29120,
+  "unlinked_geonames_ids": 0,
+  "geonames_country_codes_with_linked_candidates": 229,
+  "gnis_other_source_rows": 981717,
+  "gnis_variant_attestation_rows": 268031,
+  "gnis_ids_with_variant_rows": 165123,
+  "gnis_variant_ids_with_official_name": 165122,
+  "gnis_variant_ids_without_official_name": 1
+}
