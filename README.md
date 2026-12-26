@@ -2,7 +2,7 @@
 
 Trace historical place names with dated evidence, aliases and original sources. Compare GeoNames, GNIS, INSEE, Swiss and Japanese records.
 
-**[Try it in your browser](https://mush-dot-com.github.io/specimen-world-history-data/)** · [All 7 tools / 用途別一覧](#biolabeler-tools) · [Download v0.2.0](https://github.com/mush-dot-com/specimen-world-history-data/releases/tag/v0.2.0) · [Related project](https://github.com/mush-dot-com/specimen-locality-kit)
+**[Try it in your browser](https://mush-dot-com.github.io/specimen-world-history-data/)** · [All 7 tools / 用途別一覧](#biolabeler-tools) · [Download v0.2.1](https://github.com/mush-dot-com/specimen-world-history-data/releases/tag/v0.2.1) · [Related project](https://github.com/mush-dot-com/specimen-locality-kit)
 
 Search for Sudan in the 22 reviewed examples. The full download also contains historical indexes and event tables.<br>
 「Sudan」で旧地域と複数の参照先を確認できます。デモは検証例22件に限定しています。
@@ -12,7 +12,7 @@ Search for Sudan in the 22 reviewed examples. The full download also contains hi
 [Open the runnable example / 実行用サンプル](examples/quickstart.mjs)
 
 ```sh
-npm install https://github.com/mush-dot-com/specimen-world-history-data/releases/download/v0.2.0/specimen-world-history-data-0.2.0.tgz
+npm install https://github.com/mush-dot-com/specimen-world-history-data/releases/download/v0.2.1/specimen-world-history-data-0.2.1.tgz
 ```
 
 Save as `example.mjs` and run `node example.mjs` after installing in an empty project.<br>
